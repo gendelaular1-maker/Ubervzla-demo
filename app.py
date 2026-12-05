@@ -776,5 +776,5 @@ def contact_check(data:ContactCheck,r:Request):
   if not n: raise HTTPException(409,'Los datos cambiaron. Solicita un nuevo código')
  return {'verified':True}
 
-from driver_test import router as test_router
-app.include_router(test_router)
+from driver_test import mount_test_app
+app = mount_test_app(app)
