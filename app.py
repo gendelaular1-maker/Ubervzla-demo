@@ -775,3 +775,6 @@ def contact_check(data:ContactCheck,r:Request):
   n=c.execute('UPDATE intake_contact SET verified=1 WHERE uid=? AND channel=? AND nonce=? AND fingerprint=? AND provider_sid=?',(uid,data.channel,nonce,fp,sid)).rowcount
   if not n: raise HTTPException(409,'Los datos cambiaron. Solicita un nuevo código')
  return {'verified':True}
+
+from driver_test import router as test_router
+app.include_router(test_router)
